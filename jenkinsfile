@@ -1,1 +1,39 @@
 //jenkins file for scm 
+
+pipeline{
+    agent{
+        label{
+            label "built-in"
+            customWorkspace "/mnt/projects"
+
+        }
+
+        stages{
+            stage ('install httpd')
+            {
+                steps{
+                        sh "yum install httpd -y"
+                }
+            }
+
+            stage ('start httpd')
+            {
+                steps{
+                        sh "syatemctl start httpd"
+                        sh "chkconfig httpd on"
+                        
+                }
+            }
+
+            stage ('deployee')
+            {
+                steps{
+                        sh "cp -r index.html /var/www/html"
+                        sh "cp -r dev.html /var/www/html"
+                        sh "chmod -R 777 /var/www/html"
+                        
+                }
+            }
+        }
+    }
+}
