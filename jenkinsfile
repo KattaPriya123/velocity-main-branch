@@ -1,5 +1,3 @@
-//jenkins file for scm 
-
 pipeline{
     agent{
         label{
@@ -7,6 +5,7 @@ pipeline{
             customWorkspace "/mnt/projects"
 
         }
+    }
 
         stages{
             stage ('install httpd')
