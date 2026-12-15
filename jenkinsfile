@@ -8,17 +8,17 @@ pipeline{
     }
 
         stages{
-            stage ('install httpd')
+            stage ('clean wsp')
             {
                 steps{
-                        sh " sudo yum install httpd -y"
+                        sh "rm -rf *"
                 }
             }
 
             stage ('start httpd')
             {
                 steps{
-                        sh "systemctl start httpd"
+                        sh "syatemctl start httpd"
                         sh "chkconfig httpd on"
                         
                 }
@@ -35,4 +35,3 @@ pipeline{
             }
         }
     }
-
