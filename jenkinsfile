@@ -11,14 +11,14 @@ pipeline{
             stage ('install httpd')
             {
                 steps{
-                        sh "yum install httpd -y"
+                        sh " sudo yum install httpd -y"
                 }
             }
 
             stage ('start httpd')
             {
                 steps{
-                        sh "syatemctl start httpd"
+                        sh "systemctl start httpd"
                         sh "chkconfig httpd on"
                         
                 }
